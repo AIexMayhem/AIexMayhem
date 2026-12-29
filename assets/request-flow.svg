@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="222" viewBox="0 0 900 222" role="img" aria-labelledby="title desc">
+<title id="title">Car Estimator · request flow</title>
+<desc id="desc">The Go gateway routes requests to pricing, listings and accounts. Moving dots illustrate request paths.</desc>
+<defs>
+ <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#263448"/></pattern>
+ <linearGradient id="bg"><stop stop-color="#0b121e"/><stop offset="1" stop-color="#101c29"/></linearGradient>
+ <style>
+ text{font-family:ui-monospace,Menlo,monospace;font-size:16px;fill:#edf5ff}
+ .small{font-size:12px;letter-spacing:1.6px;fill:#93acc6}
+ .line{fill:none;stroke:#36536a;stroke-width:2}
+ .pulse{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 700;animation:travel 5s linear infinite}
+ @keyframes travel{from{stroke-dashoffset:12}to{stroke-dashoffset:-700}}
+ @media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dasharray:4 8;opacity:.5}}
+ </style>
+</defs>
+<rect width="900" height="222" rx="14" fill="url(#bg)"/>
+<rect width="900" height="222" rx="14" fill="url(#grid)"/>
+<text x="30" y="31" class="small">CAR ESTIMATOR</text>
+<text x="870" y="31" text-anchor="end" class="small">REQUEST FLOW / gRPC</text>
+<g class="line"><path d="M92 124H274C320 124 302 64 348 64H730M274 124H730M274 124C320 124 302 184 348 184H730"/></g>
+<path class="pulse" stroke="#54e1cc" d="M92 124H274C320 124 302 64 348 64H730"/>
+<path class="pulse" style="animation-delay:-1.7s" stroke="#89aaff" d="M92 124H730"/>
+<path class="pulse" style="animation-delay:-3.4s" stroke="#ebbe75" d="M92 124H274C320 124 302 184 348 184H730"/>
+<g fill="#132337" stroke="#3b526c">
+ <rect x="138" y="101" width="130" height="46" rx="8"/>
+ <rect x="372" y="44" width="192" height="40" rx="7"/>
+ <rect x="372" y="104" width="192" height="40" rx="7"/>
+ <rect x="372" y="164" width="192" height="40" rx="7"/>
+</g>
+<g text-anchor="middle"><text x="203" y="130">Gateway</text><text x="468" y="70">Price model</text><text x="468" y="130">Listings</text><text x="468" y="190">Accounts</text></g>
+<text x="30" y="130">HTTP</text>
+<g fill="#54e1cc"><circle cx="372" cy="64" r="4"/><circle cx="730" cy="64" r="4"/></g>
+<g fill="#89aaff"><circle cx="372" cy="124" r="4"/><circle cx="730" cy="124" r="4"/></g>
+<g fill="#ebbe75"><circle cx="372" cy="184" r="4"/><circle cx="730" cy="184" r="4"/></g>
+<text x="748" y="70">Model data</text><text x="748" y="130">PostgreSQL</text><text x="748" y="190">PG + Redis</text>
+</svg>
